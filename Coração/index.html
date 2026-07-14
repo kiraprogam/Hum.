@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Para Jennifer ❤️</title>
+    <style>
+        /* 1. Estrutura Básica */
+        body {
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: #080808; /* Fundo quase preto para dar contraste */
+            overflow: hidden; /* Esconde qualquer coisa que saia da tela */
+        }
+
+        /* 2. O Contêiner Geral (onde a mágica acontece) */
+        .container {
+            position: relative;
+            width: 300px;
+            height: 300px;
+            /* Aplicamos um filtro de contraste para "fundir" as formas */
+            filter: contrast(20); 
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* 3. O Coração Estático */
+        .coracao {
+            position: absolute;
+            width: 100px;
+            height: 100px;
+            background: #ff2929; /* Vermelho vibrante */
+            transform: rotate(-45deg);
+            /* Adiciona um brilho suave e constante */
+            box-shadow: 0 0 20px #ff2929; 
+        }
+
+        /* Formato do coração com pseudo-elementos */
+        .coracao::before,
+        .coracao::after {
+            content: '';
+            position: absolute;
+            width: 100px;
+            height: 100px;
+            background: inherit; /* Herda a cor do coração */
+            border-radius: 50%;
+        }
+
+        .coracao::before {
+            top: -50px;
+            left: 0;
+        }
+
+        .coracao::after {
+            left: 50px;
+            top: 0;
+        }
+
+        /* 4. O Fogo (bolhas animadas subindo) */
+        .fogo {
+            position: absolute;
+            width: 150px; /* Um pouco maior que o coração */
+            height: 200px;
+            bottom: 40px; /* Começa um pouco abaixo */
+            /* Filtro essencial: desfoca as bolhas para criar efeito de chama */
+            filter: blur(10px); 
+            /* Gradient para dar cor: amarelo no meio, laranja nas bordas */
+            background: linear-gradient(to top, #ff5100 20%, #ffd700 80%, transparent);
+        }
+
+        /* Criação das bolhas que formam o fogo */
+        .fogo::after {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: inherit; /* Herda o gradient */
+            /* Animação: move as bolhas para cima e as estica */
+            animation: subirFogo 1.5s infinite cubic-bezier(0.5, 0, 0.5, 1);
+        }
+
+        /* 5. O Nome (por cima de tudo) */
+        .nome {
+            position: absolute;
+            font-family: 'Arial', sans-serif;
+            font-size: 36px;
+            color: white;
+            font-weight: bold;
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.8);
+            z-index: 10; /* Garante que o nome fique sobre o fogo */
+            bottom: 80px; /* Posição acima do fogo */
+            letter-spacing: 1px;
+        }
+
+        /* Animação do fogo subindo */
+        @keyframes subirFogo {
+            0% {
+                transform: translateY(0) scaleY(1) scaleX(0.8);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100px) scaleY(1.5) scaleX(1.2);
+                opacity: 0; /* Some conforme sobe */
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="fogo"></div>
+        <div class="coracao"></div>
+        <div class="nome">Jennifer</div>
+    </div>
+
+</body>
+</html>
